@@ -1,36 +1,16 @@
-// src/components/EmployeeProfileCard.js
-<<<<<<< HEAD
-import React, { useEffect, useState } from 'react';
-
-function EmployeeProfileCard() {
-  const [timer, setTimer] = useState(0);
-  const loginTime = new Date(); // replace with actual login time if available
-=======
 import React, { useEffect, useMemo, useState } from 'react';
 
 function EmployeeProfileCard() {
   const [timer, setTimer] = useState(0);
-
-  // ✅ Memoize loginTime to avoid re-creating on every render
   const loginTime = useMemo(() => new Date(), []);
->>>>>>> f8462e0 (Initial commit from crm_frontend--main)
 
   useEffect(() => {
     const interval = setInterval(() => {
       setTimer(Math.floor((new Date() - loginTime) / 1000));
     }, 1000);
-<<<<<<< HEAD
     return () => clearInterval(interval);
-  }, []);
+  }, [loginTime]); // ✅ Fixed: included loginTime
 
-  // Helper: format seconds into hh:mm:ss
-=======
-
-    return () => clearInterval(interval); // ✅ Cleanup on unmount
-  }, [loginTime]);
-
-  // ✅ Format time as hh:mm:ss
->>>>>>> f8462e0 (Initial commit from crm_frontend--main)
   const formatTime = (totalSeconds) => {
     const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
     const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
@@ -45,7 +25,10 @@ function EmployeeProfileCard() {
         <p><span className="font-semibold">Name:</span> Adithya J</p>
         <p><span className="font-semibold">Position:</span> AI/ML Engineer</p>
         <p><span className="font-semibold">Contact:</span> +91 9876543210</p>
-        <p><span className="font-semibold">Login Time:</span> {loginTime.toLocaleTimeString()}</p>
+        <p>
+          <span className="font-semibold">Login Time:</span>{' '}
+          {loginTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+        </p>
         <p><span className="font-semibold">Session Duration:</span> {formatTime(timer)}</p>
       </div>
     </div>

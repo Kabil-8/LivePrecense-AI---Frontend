@@ -3,26 +3,45 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@ant-design/icons": "^6.0.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@headlessui/react": "^2.2.4",
+    "@heroicons/react": "^2.2.0",
+    "@mui/icons-material": "^7.2.0",
+    "@mui/lab": "^7.0.0-beta.14",
+    "@mui/material": "^7.2.0",
+    "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/line-clamp": "^0.4.4",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
+    "antd": "^5.26.6",
     "axios": "^1.9.0",
-<<<<<<< HEAD
-=======
+    "browserslist": "^4.28.1",
+    "caniuse-lite": "^1.0.30001780",
+    "chart.js": "^4.5.0",
+    "date-fns": "^4.1.0",
+    "dayjs": "^1.11.13",
+    "file-saver": "^2.0.5",
     "framer-motion": "^12.19.2",
+    "jwt-decode": "^4.0.0",
     "lucide-react": "^0.524.0",
->>>>>>> f8462e0 (Initial commit from crm_frontend--main)
-    "react": "^19.1.0",
+    "react": "^18.3.1",
+    "react-big-calendar": "^1.19.4",
     "react-calendar": "^6.0.0",
-    "react-dom": "^19.1.0",
+    "react-chartjs-2": "^5.3.0",
+    "react-datepicker": "^4.8.0",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.61.1",
+    "react-icons": "^5.5.0",
     "react-router-dom": "^7.6.2",
-<<<<<<< HEAD
     "react-scripts": "^0.0.0",
-=======
->>>>>>> f8462e0 (Initial commit from crm_frontend--main)
+    "react-toastify": "^11.0.5",
     "recharts": "^2.15.3",
-    "web-vitals": "^2.1.4"
+    "web-vitals": "^2.1.4",
+    "xlsx": "^0.18.5"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -49,12 +68,11 @@
     ]
   },
   "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.16",
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.6",
-<<<<<<< HEAD
-=======
     "react-scripts": "^5.0.1",
->>>>>>> f8462e0 (Initial commit from crm_frontend--main)
     "tailwindcss": "^3.4.17"
   }
 }

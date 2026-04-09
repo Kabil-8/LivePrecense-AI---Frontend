@@ -1,114 +1,336 @@
-import React from 'react';
-<<<<<<< HEAD
-
-const AdminSidebar = () => (
-  <div className="w-64 bg-gray-900 text-white p-5 min-h-screen">
-    <h1 className="text-2xl font-bold mb-8">Admin Panel</h1>
-    <nav className="space-y-4">
-      <a href="/admin/dashboard" className="block hover:text-blue-400">Dashboard</a>
-      <a href="/admin/user-management" className="block hover:text-blue-400">User Management</a>
-      <a href="/admin/roles-permissions" className="block hover:text-blue-400">Role & Permissions</a>
-      <a href="/admin/tasks" className="block hover:text-blue-400">Task Manager</a>
-
-      {/* ✅ Updated attendance link */}
-      <a href="/admin/attendance" className="block hover:text-blue-400">Attendance</a>
-
-      <a href="/admin/leave-requests" className="block hover:text-blue-400">Leave Requests</a>
-      <a href="/admin/activity-logs" className="block hover:text-blue-400">Activity Logs</a>
-      <a href="/admin/files" className="block hover:text-blue-400">File Manager</a>
-      <a href="/admin/settings" className="block hover:text-blue-400">Settings</a>
-    </nav>
-  </div>
-);
-=======
-import { NavLink } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import {
+  FiLogOut,
+  FiChevronRight,
+  FiUser,
+  FiFileText,
+  FiCalendar,
+  FiList,
+  FiHome,
+  FiFolder,
+  FiX,
+  FiAlertTriangle,
+  FiSettings,
+  FiMenu,
+  FiShield,
+  FiActivity,
+  FiAward,
+  FiSun,
+  FiMoon
+} from 'react-icons/fi';
+import { motion, AnimatePresence } from 'framer-motion';
+import useTheme  from '../../hooks/useTheme'; // Import the useTheme hook
+const navItems = [
+  { to: '/admin/dashboard', label: 'Dashboard', icon: <FiHome />, end: true },
+  { to: '/admin/dashboard/users', label: 'Users', icon: <FiUser /> },
+  { to: '/admin/dashboard/attendance', label: 'Attendance', icon: <FiCalendar /> },
+  { to: '/admin/dashboard/leaves', label: 'Leaves', icon: <FiFileText /> },
+  { to: '/admin/dashboard/tasks', label: 'Tasks', icon: <FiList /> },
+  { to: '/admin/dashboard/roles', label: 'Roles', icon: <FiShield /> },
+  { to: '/admin/dashboard/logs', label: 'Activity Logs', icon: <FiActivity /> },
+  { to: '/admin/dashboard/files', label: 'Files', icon: <FiFolder /> },
+  { to: '/admin/dashboard/settings', label: 'Settings', icon: <FiSettings /> },
+];
 
 const AdminSidebar = () => {
-  const linkClass = ({ isActive }) =>
-    `block px-4 py-2 rounded hover:bg-gray-700 ${
-      isActive ? 'bg-gray-700 text-white' : 'text-gray-300'
-    }`;
+  const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme(); // Use the theme hook
+  const [collapsed, setCollapsed] = useState(() => {
+    return localStorage.getItem('sidebarCollapsed') === 'true';
+  });
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [hoverTimeout, setHoverTimeout] = useState(null);
+  const [isHovering, setIsHovering] = useState(false);
+  const [activeHover, setActiveHover] = useState(null);
+
+  const handleLogout = () => {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+    navigate('/');
+  };
+
+  const toggleSidebar = () => {
+    setCollapsed(prev => {
+      const newState = !prev;
+      localStorage.setItem('sidebarCollapsed', newState);
+      return newState;
+    });
+    setIsHovering(false);
+  };
+
+  const handleMouseEnter = () => {
+    clearTimeout(hoverTimeout);
+    setIsHovering(true);
+  };
+
+  const handleMouseLeave = () => {
+    const timeout = setTimeout(() => {
+      setIsHovering(false);
+    }, 200);
+    setHoverTimeout(timeout);
+  };
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(hoverTimeout);
+    };
+  }, [hoverTimeout]);
 
   return (
-    <div className="w-64 bg-gray-900 text-white min-h-screen p-4 fixed">
-      <h1 className="text-2xl font-bold mb-6">Admin Panel</h1>
-        
-<nav className="space-y-4">
-  <NavLink to="/admin/dashboard" className={({ isActive }) =>
-    `block px-4 py-2 rounded transition duration-200 font-medium ${
-      isActive ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
-    }`
-  }>
-    Dashboard
-  </NavLink>
+    <>
+      {/* Logout Modal */}
+      <AnimatePresence>
+        {showLogoutModal && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-[60] p-4"
+          >
+            <motion.div 
+              initial={{ scale: 0.95, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 20 }}
+              transition={{ type: 'spring', damping: 20, stiffness: 50 }}
+              className={`bg-white dark:bg-gray-800 rounded-xl shadow-xl max-w-md w-full border border-gray-200 dark:border-gray-700 overflow-hidden`}
+            >
+              <div className="p-6">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="flex items-center">
+                    <motion.div
+                      animate={{ rotate: [0, 10, -10, 0] }}
+                      transition={{ duration: 0.6 }}
+                    >
+                      <FiAlertTriangle className="text-yellow-500 mr-3" size={24} />
+                    </motion.div>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Confirm Logout</h3>
+                  </div>
+                  <button
+                    onClick={() => setShowLogoutModal(false)}
+                    className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 transition-colors"
+                  >
+                    <FiX size={24} />
+                  </button>
+                </div>
+                <motion.p 
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 }}
+                  className="text-gray-600 dark:text-gray-300 mb-6"
+                >
+                  You're about to sign out of your admin session. Are you sure?
+                </motion.p>
+                <div className="flex justify-end gap-4">
+                  <motion.button
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => setShowLogoutModal(false)}
+                    className="px-5 py-2.5 rounded-lg bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600 transition-colors"
+                  >
+                    Cancel
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={handleLogout}
+                    className="px-5 py-2.5 rounded-lg bg-red-500 text-white hover:bg-red-600 flex items-center shadow-md transition-colors"
+                  >
+                    <FiLogOut className="mr-2" />
+                    Logout
+                  </motion.button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-  <NavLink to="/admin/dashboard/users" className={({ isActive }) =>
-    `block px-4 py-2 rounded transition duration-200 font-medium ${
-      isActive ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
-    }`
-  }>
-    User Management
-  </NavLink>
+      {/* Sidebar Trigger Zone */}
+      {collapsed && (
+        <div 
+          className="fixed top-0 left-0 h-full w-12 z-30 transition-opacity duration-200"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+        />
+      )}
 
-  <NavLink to="/admin/dashboard/roles" className={({ isActive }) =>
-    `block px-4 py-2 rounded transition duration-200 font-medium ${
-      isActive ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
-    }`
-  }>
-    Role & Permissions
-  </NavLink>
+      {/* Sidebar */}
+      <motion.aside
+        initial={{ width: collapsed ? 80 : 20 }}
+        animate={{ 
+          width: isHovering && collapsed ? 240 : collapsed ? 80 : 20,
+          boxShadow: isHovering ? '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' : 'none',
+          backdropFilter: !collapsed || isHovering ? 'blur(12px)' : 'blur(6px)'
+        }}
+        transition={{ duration: 0.2, ease: "easeInOut" }}
+        className={`fixed top-0 left-0 h-full z-40 border-r border-gray-200/50 dark:border-gray-800/50
+        ${collapsed ? 'bg-white/80 dark:bg-gray-900/80' : 'bg-white/50 dark:bg-gray-900/50'}
+        text-gray-800 dark:text-gray-200 p-4 flex flex-col justify-between
+        overflow-hidden`}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        <div>
+          {/* Header with Toggle */}
+          <motion.div 
+            layout
+            className="flex justify-end mb-6"
+          >
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={toggleSidebar}
+              className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              title={collapsed ? 'Expand' : 'Collapse'}
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            >
+              {collapsed ? <FiMenu size={18} /> : <FiX size={18} />}
+            </motion.button>
+          </motion.div>
 
-  <NavLink to="/admin/dashboard/tasks" className={({ isActive }) =>
-    `block px-4 py-2 rounded transition duration-200 font-medium ${
-      isActive ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
-    }`
-  }>
-    Task Manager
-  </NavLink>
+          {/* Logo */}
+          <motion.div 
+            layout
+            className={`flex items-center justify-center mb-6 p-2 rounded-lg ${
+              !collapsed || isHovering ? 'bg-gray-100/30 dark:bg-gray-800/30' : ''
+            } transition-colors duration-300`}
+          >
+            <motion.div 
+              className="flex flex-col items-center"
+              animate={{
+                scale: collapsed && !isHovering ? 0.9 : 1
+              }}
+            >
+              <div className="bg-gradient-to-br from-blue-500 to-blue-600 w-10 h-10 rounded-lg flex items-center justify-center shadow mb-2">
+                <FiAward size={20} className="text-white" />
+              </div>
+              <motion.span
+                animate={{ 
+                  opacity: !collapsed || isHovering ? 1 : 0,
+                  height: !collapsed || isHovering ? 'auto' : 0
+                }}
+                transition={{ duration: 0.15 }} 
+                className="font-bold text-lg bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent whitespace-nowrap"
+              >
+                AdminPro
+              </motion.span>
+            </motion.div>
+          </motion.div>
 
-  <NavLink to="/admin/dashboard/attendance" className={({ isActive }) =>
-    `block px-4 py-2 rounded transition duration-200 font-medium ${
-      isActive ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
-    }`
-  }>
-    Attendance
-  </NavLink>
+          {/* Navigation */}
+          <nav className="space-y-1">
+            {navItems.map(({ to, label, icon, end }) => (
+              <motion.div
+                key={to}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                layout
+                onHoverStart={() => setActiveHover(to)}
+                onHoverEnd={() => setActiveHover(null)}
+                transition={{ duration: 0.15 }} 
+              >
+                <NavLink
+                  to={to}
+                  end={end}
+                  className={({ isActive }) =>
+                    `flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 relative
+                    ${collapsed && !isHovering ? 'justify-center px-0' : 'justify-between'}
+                    ${
+                      isActive
+                        ? 'bg-blue-50/70 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400'
+                        : 'text-gray-600 hover:bg-gray-100/30 dark:text-gray-400 dark:hover:bg-gray-800/30'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <div className="flex items-center">
+                        <motion.span
+                          animate={{
+                            color: isActive ? '#2563eb' : '#6b7280',
+                            scale: activeHover === to ? 1.1 : 1
+                          }}
+                          transition={{ duration: 0.15 }} 
+                          className={`flex ${collapsed && !isHovering ? 'justify-center w-full' : ''}`}
+                        >
+                          {React.cloneElement(icon, { size: 18 })}
+                        </motion.span>
+                        <motion.span 
+                          animate={{ 
+                            opacity: !collapsed || isHovering ? 1 : 0,
+                            x: !collapsed || isHovering ? 0 : -10
+                          }}
+                          transition={{ duration: 0.15 }}
+                          className={`ml-2 whitespace-nowrap overflow-hidden ${collapsed && !isHovering ? 'hidden' : 'block'}`}
+                        >
+                          {label}
+                        </motion.span>
+                      </div>
+                      {(!collapsed || isHovering) && isActive && (
+                        <motion.span
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.15 }}
+                          className={collapsed && !isHovering ? 'hidden' : 'block'}
+                        >
+                          <FiChevronRight size={14} className="text-blue-400" />
+                        </motion.span>
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              </motion.div>
+            ))}
+          </nav>
+        </div>
 
-  <NavLink to="/admin/dashboard/leaves" className={({ isActive }) =>
-    `block px-4 py-2 rounded transition duration-200 font-medium ${
-      isActive ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
-    }`
-  }>
-    Leave Requests
-  </NavLink>
-
-  <NavLink to="/admin/dashboard/logs" className={({ isActive }) =>
-    `block px-4 py-2 rounded transition duration-200 font-medium ${
-      isActive ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
-    }`
-  }>
-    Audit Logs
-  </NavLink>
-
-  <NavLink to="/admin/dashboard/files" className={({ isActive }) =>
-    `block px-4 py-2 rounded transition duration-200 font-medium ${
-      isActive ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
-    }`
-  }>
-    File Manager
-  </NavLink>
-
-  <NavLink to="/admin/dashboard/settings" className={({ isActive }) =>
-    `block px-4 py-2 rounded transition duration-200 font-medium ${
-      isActive ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-blue-400 hover:bg-gray-800'
-    }`
-  }>
-    Settings
-  </NavLink>
-</nav>
-    </div>
+        {/* Footer Section */}
+        <div className="p-3 space-y-2">
+     
+          {/* Logout Button */}
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => setShowLogoutModal(true)}
+            className={`flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer
+            ${collapsed && !isHovering ? 'justify-center px-0' : 'justify-start'}
+            bg-gradient-to-r from-red-500/10 to-red-600/10 hover:from-red-500/20 hover:to-red-600/20
+            text-red-500 dark:text-red-400 relative overflow-hidden`}
+            title={collapsed && !isHovering ? "Logout" : ""}
+            transition={{ duration: 0.15 }} 
+          >
+            <motion.div 
+              initial={{ opacity: 0 }}
+              whileHover={{ opacity: 0.1 }}
+              className="absolute inset-0 bg-red-500"
+            />
+            
+            <motion.div
+              animate={{
+                scale: [1, 1.05, 1],
+                transition: { repeat: Infinity, duration: 2 }
+              }}
+              className={`relative ${collapsed && !isHovering ? 'mx-auto' : 'mr-1.5'}`}
+            >
+              <FiLogOut size={16} />
+            </motion.div>
+            
+            <motion.span
+              animate={{ 
+                opacity: !collapsed || isHovering ? 1 : 0,
+                x: !collapsed || isHovering ? 0 : -10
+              }}
+              transition={{ duration: 0.15 }} 
+              className={`whitespace-nowrap overflow-hidden ${collapsed && !isHovering ? 'hidden' : 'block'}`}
+            >
+              Logout
+            </motion.span>
+          </motion.div>
+        </div>
+      </motion.aside>
+    </>
   );
 };
->>>>>>> f8462e0 (Initial commit from crm_frontend--main)
 
 export default AdminSidebar;

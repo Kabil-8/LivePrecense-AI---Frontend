@@ -1,0 +1,96 @@
+/* General Calendar Styling */
+.react-calendar {
+  background-color: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  color: #1e293b;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.react-calendar__tile {
+  padding: 10px 0;
+  transition: background-color 0.3s, color 0.3s;
+  border-radius: 8px;
+  color: #1e293b;
+}
+
+/* Hover Effect */
+.react-calendar__tile:enabled:hover {
+  background-color: #e0f2fe;
+  color: #0f172a;
+}
+
+/* Approved Leave */
+.approved-day {
+  background-color: #22c55e !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 600;
+  box-shadow: 0 0 5px 1px #22c55e88;
+}
+
+/* Pending Leave */
+.pending-day {
+  background-color: #facc15 !important;
+  color: #1e293b !important;
+  border-radius: 10px !important;
+  font-weight: 600;
+  box-shadow: 0 0 5px 1px #facc1580;
+}
+
+/* Rejected Leave */
+.rejected-day {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 600;
+  box-shadow: 0 0 5px 1px #ef444480;
+}
+
+/* Holiday Dates */
+.holiday-day {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 600;
+  box-shadow: 0 0 6px 1px #3b82f6aa;
+}
+
+/* Selected Day */
+.react-calendar__tile--active {
+  background-color: #0ea5e9 !important;
+  color: #ffffff !important;
+  border-radius: 10px;
+  box-shadow: 0 0 5px 1px #0ea5e980;
+}
+
+/* Today Highlight */
+.react-calendar__tile--now {
+  background: #e2e8f0;
+  color: #0f172a;
+  font-weight: 700;
+  border: 1px solid #38bdf8;
+  border-radius: 10px;
+}
+.dark .react-calendar{
+  background-color:transparent;
+  color:#f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.dark .react-calendar__tile {
+  background-color: #1e293b; /* slate-800 */
+  color: #01070f; /* slate-200 */
+   padding: 10px 0;
+  transition: background-color 0.3s, color 0.3s;
+  border-radius: 8px;
+}
